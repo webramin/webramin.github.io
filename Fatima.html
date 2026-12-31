@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎁 کادوی ویژه</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            font-family: 'Segoe UI', 'Tahoma', 'Vazirmatn', system-ui, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ستاره‌های پس‌زمینه */
+        body::before {
+            content: "✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦";
+            position: absolute;
+            top: 5%;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 18px;
+            color: rgba(255, 215, 180, 0.15);
+            letter-spacing: 45px;
+            pointer-events: none;
+            white-space: nowrap;
+            animation: twinkle 4s ease-in-out infinite alternate;
+        }
+
+        body::after {
+            content: "✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧";
+            position: absolute;
+            bottom: 5%;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 16px;
+            color: rgba(255, 215, 180, 0.12);
+            letter-spacing: 50px;
+            pointer-events: none;
+            white-space: nowrap;
+            animation: twinkle 5s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.1; }
+            100% { opacity: 0.3; }
+        }
+
+        /* کارت اصلی */
+        .card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            max-width: 640px;
+            width: 100%;
+            border-radius: 32px;
+            padding: 50px 38px 45px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4),
+                        0 0 0 1px rgba(255, 215, 180, 0.2) inset,
+                        0 0 80px rgba(255, 180, 120, 0.08);
+            border: 1px solid rgba(255, 215, 180, 0.15);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            transition: box-shadow 0.4s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 35px 70px rgba(0, 0, 0, 0.5),
+                        0 0 0 1px rgba(255, 215, 180, 0.3) inset,
+                        0 0 100px rgba(255, 180, 120, 0.12);
+        }
+
+        /* نشان بالای کارت */
+        .badge-icon {
+            font-size: 52px;
+            line-height: 1;
+            margin-bottom: 14px;
+            display: inline-block;
+            filter: drop-shadow(0 0 20px rgba(255, 200, 150, 0.5));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        h1 {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: #ffd9b3;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(255, 200, 150, 0.4),
+                         0 2px 4px rgba(0, 0, 0, 0.3);
+            font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        .subhead {
+            font-size: 1rem;
+            color: rgba(255, 215, 180, 0.7);
+            margin-bottom: 36px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+            padding: 0 24px;
+        }
+
+        .subhead::before,
+        .subhead::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 30px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 180, 0.5));
+        }
+
+        .subhead::before {
+            right: -10px;
+        }
+
+        .subhead::after {
+            left: -10px;
+            transform: scaleX(-1);
+        }
+
+        /* بخش آهنگ‌ها */
+        .songs-container {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            margin: 10px 0 15px;
+        }
+
+        .song-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 22px 24px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2),
+                        0 0 0 1px rgba(255, 215, 180, 0.12) inset;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 215, 180, 0.1);
+        }
+
+        .song-card:hover {
+            background: rgba(255, 255, 255, 0.09);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3),
+                        0 0 0 1px rgba(255, 215, 180, 0.25) inset;
+            transform: translateY(-3px);
+        }
+
+        .song-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex: 1 1 180px;
+            text-align: right;
+        }
+
+        .song-icon {
+            font-size: 36px;
+            filter: drop-shadow(0 0 12px rgba(255, 200, 150, 0.4));
+        }
+
+        .song-details {
+            text-align: right;
+        }
+
+        .song-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #ffd9b3;
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+        }
+
+        .song-desc {
+            font-size: 0.82rem;
+            color: rgba(255, 215, 180, 0.55);
+            font-weight: 300;
+        }
+
+        /* کنترل‌های صدا */
+        .audio-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+            flex: 1 1 240px;
+        }
+
+        audio {
+            width: 100%;
+            min-width: 200px;
+            height: 42px;
+            border-radius: 50px;
+            outline: none;
+            border: 1px solid rgba(255, 215, 180, 0.2);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        audio::-webkit-media-controls-panel {
+            background: rgba(30, 25, 40, 0.9);
+            border-radius: 50px;
+            padding: 0 8px;
+        }
+
+        audio::-webkit-media-controls-play-button {
+            background-color: rgba(255, 200, 150, 0.8);
+            border-radius: 50%;
+            scale: 1.15;
+        }
+
+        audio::-webkit-media-controls-current-time-display,
+        audio::-webkit-media-controls-time-remaining-display {
+            color: #ffd9b3;
+            font-size: 12px;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, rgba(255, 200, 150, 0.25), rgba(255, 160, 100, 0.2));
+            border: 1px solid rgba(255, 200, 150, 0.35);
+            color: #ffd9b3;
+            font-weight: 500;
+            padding: 9px 22px;
+            border-radius: 40px;
+            font-size: 0.88rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-decoration: none;
+            font-family: inherit;
+            letter-spacing: 0.5px;
+            width: fit-content;
+            backdrop-filter: blur(5px);
+        }
+
+        .download-btn:hover {
+            background: linear-gradient(135deg, rgba(255, 200, 150, 0.45), rgba(255, 160, 100, 0.35));
+            border-color: rgba(255, 200, 150, 0.6);
+            box-shadow: 0 0 24px rgba(255, 180, 120, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .download-btn:active {
+            transform: translateY(0);
+        }
+
+        .url-hint {
+            font-size: 0.72rem;
+            color: rgba(255, 215, 180, 0.45);
+            background: rgba(255, 215, 180, 0.06);
+            padding: 4px 14px;
+            border-radius: 30px;
+            border: 1px dashed rgba(255, 215, 180, 0.2);
+            display: inline-block;
+            letter-spacing: 0.5px;
+        }
+
+        /* متن پایانی */
+        .footer-message {
+            margin-top: 36px;
+            font-size: 0.95rem;
+            color: rgba(255, 215, 180, 0.7);
+            font-weight: 300;
+            background: rgba(255, 215, 180, 0.05);
+            padding: 18px 24px;
+            border-radius: 20px;
+            line-height: 1.9;
+            border: 1px solid rgba(255, 215, 180, 0.1);
+            letter-spacing: 0.5px;
+        }
+
+        .footer-message .star {
+            color: rgba(255, 200, 150, 0.6);
+            margin: 0 6px;
+        }
+
+        /* ریسپانسیو */
+        @media (max-width: 520px) {
+            .card {
+                padding: 34px 20px 36px;
+                border-radius: 26px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+                letter-spacing: 2px;
+            }
+
+            .song-card {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 20px;
+            }
+
+            .song-info {
+                justify-content: center;
+                text-align: center;
+                flex-direction: column;
+            }
+
+            .song-details {
+                text-align: center;
+            }
+
+            .audio-wrapper {
+                align-items: center;
+            }
+
+            .download-btn {
+                align-self: center;
+            }
+
+            .song-icon {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="badge-icon">🎁</div>
+        <h1>یک هدیه</h1>
+        <div class="subhead">دو قطعه‌ی صوتی برای تو</div>
+
+        <div class="songs-container">
+            <!-- آهنگ اول -->
+            <div class="song-card">
+                <div class="song-info">
+                    <span class="song-icon">🎧</span>
+                    <div class="song-details">
+                        <div class="song-title">قطعه‌ی اول</div>
+                        <div class="song-desc">آهنگ شماره یک</div>
+                    </div>
+                </div>
+                <div class="audio-wrapper">
+                    <!-- آدرس فایل mp3 را در src قرار دهید -->
+                    <audio controls preload="none" src="">
+                        مرورگر شما از پخش صدا پشتیبانی نمی‌کند.
+                    </audio>
+                    <!-- آدرس مستقیم دانلود را در href قرار دهید -->
+                    <a href="#" class="download-btn" download>
+                        ⬇ دریافت
+                    </a>
+                    <span class="url-hint">آدرس mp3 را در src بگذارید</span>
+                </div>
+            </div>
+
+            <!-- آهنگ دوم -->
+            <div class="song-card">
+                <div class="song-info">
+                    <span class="song-icon">🎵</span>
+                    <div class="song-details">
+                        <div class="song-title">قطعه‌ی دوم</div>
+                        <div class="song-desc">آهنگ شماره دو</div>
+                    </div>
+                </div>
+                <div class="audio-wrapper">
+                    <!-- آدرس فایل mp3 را در src قرار دهید -->
+                    <audio controls preload="none" src="">
+                        مرورگر شما از پخش صدا پشتیبانی نمی‌کند.
+                    </audio>
+                    <!-- آدرس مستقیم دانلود را در href قرار دهید -->
+                    <a href="#" class="download-btn" download>
+                        ⬇ دریافت
+                    </a>
+                    <span class="url-hint">آدرس mp3 را در src بگذارید</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-message">
+            <span class="star">✦</span> امیدوارم از شنیدنشان لذت ببری <span class="star">✦</span><br>
+            این دو قطعه فقط برای تو انتخاب شده‌اند
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const audios = document.querySelectorAll('audio');
+            audios.forEach((audio, index) => {
+                audio.addEventListener('play', function() {
+                    if (!this.src || this.src === window.location.href || this.src === '') {
+                        alert('لطفاً ابتدا آدرس فایل MP3 را در بخش src قرار دهید (قطعه‌ی ' + (index + 1) + ')');
+                        this.pause();
+                    }
+                });
+                const wrapper = audio.closest('.audio-wrapper');
+                const downloadLink = wrapper ? wrapper.querySelector('.download-btn') : null;
+                if (downloadLink) {
+                    downloadLink.addEventListener('click', function(e) {
+                        if (this.getAttribute('href') === '#' || !this.getAttribute('href')) {
+                            e.preventDefault();
+                            alert('لطفاً آدرس مستقیم فایل MP3 را در ویژگی href دکمه دریافت قرار دهید.');
+                        }
+                    });
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
