@@ -5,14 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🎁 کادوی ویژه</title>
     <style>
-        * {
+      {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        body {
+        html, body {
+            width: 100%;
             min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body {
             background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             font-family: 'Segoe UI', 'Tahoma', 'Vazirmatn', system-ui, sans-serif;
             display: flex;
@@ -20,10 +25,8 @@
             justify-content: center;
             padding: 20px;
             position: relative;
-            overflow-x: hidden;
         }
 
-        /* ستاره‌های پس‌زمینه */
         body::before {
             content: "✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦";
             position: absolute;
@@ -55,11 +58,10 @@
         }
 
         @keyframes twinkle {
-            0% { opacity: 0.1; }
+            0%   { opacity: 0.1; }
             100% { opacity: 0.3; }
         }
 
-        /* کارت اصلی */
         .card {
             background: rgba(255, 255, 255, 0.06);
             backdrop-filter: blur(20px);
@@ -84,7 +86,6 @@
                         0 0 100px rgba(255, 180, 120, 0.12);
         }
 
-        /* نشان بالای کارت */
         .badge-icon {
             font-size: 52px;
             line-height: 1;
@@ -96,7 +97,7 @@
 
         @keyframes float {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
+            50%      { transform: translateY(-8px); }
         }
 
         h1 {
@@ -140,7 +141,6 @@
             transform: scaleX(-1);
         }
 
-        /* بخش آهنگ‌ها */
         .songs-container {
             display: flex;
             flex-direction: column;
@@ -175,16 +175,19 @@
             align-items: center;
             gap: 14px;
             flex: 1 1 180px;
+            min-width: 0;
             text-align: right;
         }
 
         .song-icon {
             font-size: 36px;
+            flex-shrink: 0;
             filter: drop-shadow(0 0 12px rgba(255, 200, 150, 0.4));
         }
 
         .song-details {
             text-align: right;
+            min-width: 0;
         }
 
         .song-title {
@@ -193,26 +196,29 @@
             color: #ffd9b3;
             margin-bottom: 4px;
             letter-spacing: 1px;
+            word-break: break-word;
         }
 
         .song-desc {
             font-size: 0.82rem;
             color: rgba(255, 215, 180, 0.55);
             font-weight: 300;
+            word-break: break-word;
         }
 
-        /* کنترل‌های صدا */
         .audio-wrapper {
             display: flex;
             flex-direction: column;
             align-items: flex-end;
             gap: 10px;
             flex: 1 1 240px;
+            min-width: 0;
         }
 
         audio {
             width: 100%;
-            min-width: 200px;
+            max-width: 100%;
+            min-width: 0;
             height: 42px;
             border-radius: 50px;
             outline: none;
@@ -229,7 +235,6 @@
         audio::-webkit-media-controls-play-button {
             background-color: rgba(255, 200, 150, 0.8);
             border-radius: 50%;
-            scale: 1.15;
         }
 
         audio::-webkit-media-controls-current-time-display,
@@ -248,6 +253,7 @@
             font-size: 0.88rem;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
             cursor: pointer;
             transition: all 0.25s ease;
@@ -255,6 +261,7 @@
             font-family: inherit;
             letter-spacing: 0.5px;
             width: fit-content;
+            max-width: 100%;
             backdrop-filter: blur(5px);
         }
 
@@ -278,9 +285,10 @@
             border: 1px dashed rgba(255, 215, 180, 0.2);
             display: inline-block;
             letter-spacing: 0.5px;
+            max-width: 100%;
+            word-break: break-word;
         }
 
-        /* متن پایانی */
         .footer-message {
             margin-top: 36px;
             font-size: 0.95rem;
@@ -292,6 +300,7 @@
             line-height: 1.9;
             border: 1px solid rgba(255, 215, 180, 0.1);
             letter-spacing: 0.5px;
+            word-break: break-word;
         }
 
         .footer-message .star {
@@ -299,28 +308,69 @@
             margin: 0 6px;
         }
 
-        /* ریسپانسیو */
-        @media (max-width: 520px) {
+        /* ---------- ریسپانسیو ---------- */
+
+        /* تبلت */
+        @media (max-width: 768px) {
             .card {
-                padding: 34px 20px 36px;
-                border-radius: 26px;
+                max-width: 100%;
+                padding: 40px 28px 36px;
             }
 
             h1 {
-                font-size: 1.8rem;
+                font-size: 2rem;
+            }
+
+            body::before,
+            body::after {
+                font-size: 14px;
+                letter-spacing: 30px;
+            }
+        }
+
+        /* موبایل بزرگ */
+        @media (max-width: 600px) {
+            body {
+                padding: 14px;
+            }
+
+            .card {
+                padding: 32px 20px 30px;
+                border-radius: 26px;
+            }
+
+            .badge-icon {
+                font-size: 44px;
+            }
+
+            h1 {
+                font-size: 1.75rem;
                 letter-spacing: 2px;
+            }
+
+            .subhead {
+                font-size: 0.9rem;
+                margin-bottom: 26px;
+                padding: 0 16px;
+            }
+
+            .subhead::before,
+            .subhead::after {
+                width: 18px;
             }
 
             .song-card {
                 flex-direction: column;
                 align-items: stretch;
-                padding: 20px;
+                padding: 18px 16px;
+                gap: 16px;
             }
 
             .song-info {
+                flex-direction: row;
                 justify-content: center;
                 text-align: center;
-                flex-direction: column;
+                flex: 1 1 auto;
             }
 
             .song-details {
@@ -328,7 +378,13 @@
             }
 
             .audio-wrapper {
+                flex: 1 1 auto;
                 align-items: center;
+                width: 100%;
+            }
+
+            audio {
+                width: 100%;
             }
 
             .download-btn {
@@ -337,6 +393,85 @@
 
             .song-icon {
                 font-size: 32px;
+            }
+
+            .song-title {
+                font-size: 1.05rem;
+            }
+
+            .footer-message {
+                font-size: 0.88rem;
+                padding: 16px 16px;
+                line-height: 1.8;
+            }
+        }
+
+        /* موبایل کوچک */
+        @media (max-width: 400px) {
+            body {
+                padding: 10px;
+            }
+
+            .card {
+                padding: 26px 14px 26px;
+                border-radius: 22px;
+            }
+
+            .badge-icon {
+                font-size: 38px;
+            }
+
+            h1 {
+                font-size: 1.45rem;
+                letter-spacing: 1px;
+            }
+
+            .subhead {
+                font-size: 0.8rem;
+                letter-spacing: 1px;
+                padding: 0 12px;
+            }
+
+            .subhead::before,
+            .subhead::after {
+                width: 12px;
+            }
+
+            .song-card {
+                padding: 16px 12px;
+                gap: 14px;
+            }
+
+            .song-icon {
+                font-size: 28px;
+            }
+
+            .song-title {
+                font-size: 0.95rem;
+            }
+
+            .song-desc {
+                font-size: 0.75rem;
+            }
+
+            .download-btn {
+                font-size: 0.8rem;
+                padding: 8px 18px;
+            }
+
+            .url-hint {
+                font-size: 0.68rem;
+                padding: 3px 10px;
+            }
+
+            .footer-message {
+                font-size: 0.8rem;
+                padding: 14px 12px;
+                line-height: 1.7;
+            }
+
+            .footer-message .star {
+                margin: 0 3px;
             }
         }
     </style>
