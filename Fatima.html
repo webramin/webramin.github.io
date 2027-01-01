@@ -1,561 +1,145 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🎁 کادوی ویژه</title>
-    <style>
-      {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html, body {
-            width: 100%;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        body {
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-            font-family: 'Segoe UI', 'Tahoma', 'Vazirmatn', system-ui, sans-serif;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            position: relative;
-        }
-
-        body::before {
-            content: "✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦";
-            position: absolute;
-            top: 5%;
-            left: 0;
-            width: 100%;
-            text-align: center;
-            font-size: 18px;
-            color: rgba(255, 215, 180, 0.15);
-            letter-spacing: 45px;
-            pointer-events: none;
-            white-space: nowrap;
-            animation: twinkle 4s ease-in-out infinite alternate;
-        }
-
-        body::after {
-            content: "✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧";
-            position: absolute;
-            bottom: 5%;
-            left: 0;
-            width: 100%;
-            text-align: center;
-            font-size: 16px;
-            color: rgba(255, 215, 180, 0.12);
-            letter-spacing: 50px;
-            pointer-events: none;
-            white-space: nowrap;
-            animation: twinkle 5s ease-in-out infinite alternate-reverse;
-        }
-
-        @keyframes twinkle {
-            0%   { opacity: 0.1; }
-            100% { opacity: 0.3; }
-        }
-
-        .card {
-            background: rgba(255, 255, 255, 0.06);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            max-width: 640px;
-            width: 100%;
-            border-radius: 32px;
-            padding: 50px 38px 45px;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4),
-                        0 0 0 1px rgba(255, 215, 180, 0.2) inset,
-                        0 0 80px rgba(255, 180, 120, 0.08);
-            border: 1px solid rgba(255, 215, 180, 0.15);
-            text-align: center;
-            position: relative;
-            z-index: 10;
-            transition: box-shadow 0.4s ease;
-        }
-
-        .card:hover {
-            box-shadow: 0 35px 70px rgba(0, 0, 0, 0.5),
-                        0 0 0 1px rgba(255, 215, 180, 0.3) inset,
-                        0 0 100px rgba(255, 180, 120, 0.12);
-        }
-
-        .badge-icon {
-            font-size: 52px;
-            line-height: 1;
-            margin-bottom: 14px;
-            display: inline-block;
-            filter: drop-shadow(0 0 20px rgba(255, 200, 150, 0.5));
-            animation: float 3s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50%      { transform: translateY(-8px); }
-        }
-
-        h1 {
-            font-size: 2.3rem;
-            font-weight: 700;
-            color: #ffd9b3;
-            letter-spacing: 3px;
-            margin-bottom: 10px;
-            text-shadow: 0 0 30px rgba(255, 200, 150, 0.4),
-                         0 2px 4px rgba(0, 0, 0, 0.3);
-            font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
-        }
-
-        .subhead {
-            font-size: 1rem;
-            color: rgba(255, 215, 180, 0.7);
-            margin-bottom: 36px;
-            font-weight: 300;
-            letter-spacing: 2px;
-            position: relative;
-            display: inline-block;
-            padding: 0 24px;
-        }
-
-        .subhead::before,
-        .subhead::after {
-            content: "";
-            position: absolute;
-            top: 50%;
-            width: 30px;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(255, 215, 180, 0.5));
-        }
-
-        .subhead::before {
-            right: -10px;
-        }
-
-        .subhead::after {
-            left: -10px;
-            transform: scaleX(-1);
-        }
-
-        .songs-container {
-            display: flex;
-            flex-direction: column;
-            gap: 22px;
-            margin: 10px 0 15px;
-        }
-
-        .song-card {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 24px;
-            padding: 22px 24px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2),
-                        0 0 0 1px rgba(255, 215, 180, 0.12) inset;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(255, 215, 180, 0.1);
-        }
-
-        .song-card:hover {
-            background: rgba(255, 255, 255, 0.09);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3),
-                        0 0 0 1px rgba(255, 215, 180, 0.25) inset;
-            transform: translateY(-3px);
-        }
-
-        .song-info {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            flex: 1 1 180px;
-            min-width: 0;
-            text-align: right;
-        }
-
-        .song-icon {
-            font-size: 36px;
-            flex-shrink: 0;
-            filter: drop-shadow(0 0 12px rgba(255, 200, 150, 0.4));
-        }
-
-        .song-details {
-            text-align: right;
-            min-width: 0;
-        }
-
-        .song-title {
-            font-weight: 700;
-            font-size: 1.2rem;
-            color: #ffd9b3;
-            margin-bottom: 4px;
-            letter-spacing: 1px;
-            word-break: break-word;
-        }
-
-        .song-desc {
-            font-size: 0.82rem;
-            color: rgba(255, 215, 180, 0.55);
-            font-weight: 300;
-            word-break: break-word;
-        }
-
-        .audio-wrapper {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 10px;
-            flex: 1 1 240px;
-            min-width: 0;
-        }
-
-        audio {
-            width: 100%;
-            max-width: 100%;
-            min-width: 0;
-            height: 42px;
-            border-radius: 50px;
-            outline: none;
-            border: 1px solid rgba(255, 215, 180, 0.2);
-            background: rgba(0, 0, 0, 0.2);
-        }
-
-        audio::-webkit-media-controls-panel {
-            background: rgba(30, 25, 40, 0.9);
-            border-radius: 50px;
-            padding: 0 8px;
-        }
-
-        audio::-webkit-media-controls-play-button {
-            background-color: rgba(255, 200, 150, 0.8);
-            border-radius: 50%;
-        }
-
-        audio::-webkit-media-controls-current-time-display,
-        audio::-webkit-media-controls-time-remaining-display {
-            color: #ffd9b3;
-            font-size: 12px;
-        }
-
-        .download-btn {
-            background: linear-gradient(135deg, rgba(255, 200, 150, 0.25), rgba(255, 160, 100, 0.2));
-            border: 1px solid rgba(255, 200, 150, 0.35);
-            color: #ffd9b3;
-            font-weight: 500;
-            padding: 9px 22px;
-            border-radius: 40px;
-            font-size: 0.88rem;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            text-decoration: none;
-            font-family: inherit;
-            letter-spacing: 0.5px;
-            width: fit-content;
-            max-width: 100%;
-            backdrop-filter: blur(5px);
-        }
-
-        .download-btn:hover {
-            background: linear-gradient(135deg, rgba(255, 200, 150, 0.45), rgba(255, 160, 100, 0.35));
-            border-color: rgba(255, 200, 150, 0.6);
-            box-shadow: 0 0 24px rgba(255, 180, 120, 0.25);
-            transform: translateY(-2px);
-        }
-
-        .download-btn:active {
-            transform: translateY(0);
-        }
-
-        .url-hint {
-            font-size: 0.72rem;
-            color: rgba(255, 215, 180, 0.45);
-            background: rgba(255, 215, 180, 0.06);
-            padding: 4px 14px;
-            border-radius: 30px;
-            border: 1px dashed rgba(255, 215, 180, 0.2);
-            display: inline-block;
-            letter-spacing: 0.5px;
-            max-width: 100%;
-            word-break: break-word;
-        }
-
-        .footer-message {
-            margin-top: 36px;
-            font-size: 0.95rem;
-            color: rgba(255, 215, 180, 0.7);
-            font-weight: 300;
-            background: rgba(255, 215, 180, 0.05);
-            padding: 18px 24px;
-            border-radius: 20px;
-            line-height: 1.9;
-            border: 1px solid rgba(255, 215, 180, 0.1);
-            letter-spacing: 0.5px;
-            word-break: break-word;
-        }
-
-        .footer-message .star {
-            color: rgba(255, 200, 150, 0.6);
-            margin: 0 6px;
-        }
-
-        /* ---------- ریسپانسیو ---------- */
-
-        /* تبلت */
-        @media (max-width: 768px) {
-            .card {
-                max-width: 100%;
-                padding: 40px 28px 36px;
-            }
-
-            h1 {
-                font-size: 2rem;
-            }
-
-            body::before,
-            body::after {
-                font-size: 14px;
-                letter-spacing: 30px;
-            }
-        }
-
-        /* موبایل بزرگ */
-        @media (max-width: 600px) {
-            body {
-                padding: 14px;
-            }
-
-            .card {
-                padding: 32px 20px 30px;
-                border-radius: 26px;
-            }
-
-            .badge-icon {
-                font-size: 44px;
-            }
-
-            h1 {
-                font-size: 1.75rem;
-                letter-spacing: 2px;
-            }
-
-            .subhead {
-                font-size: 0.9rem;
-                margin-bottom: 26px;
-                padding: 0 16px;
-            }
-
-            .subhead::before,
-            .subhead::after {
-                width: 18px;
-            }
-
-            .song-card {
-                flex-direction: column;
-                align-items: stretch;
-                padding: 18px 16px;
-                gap: 16px;
-            }
-
-            .song-info {
-                flex-direction: row;
-                justify-content: center;
-                text-align: center;
-                flex: 1 1 auto;
-            }
-
-            .song-details {
-                text-align: center;
-            }
-
-            .audio-wrapper {
-                flex: 1 1 auto;
-                align-items: center;
-                width: 100%;
-            }
-
-            audio {
-                width: 100%;
-            }
-
-            .download-btn {
-                align-self: center;
-            }
-
-            .song-icon {
-                font-size: 32px;
-            }
-
-            .song-title {
-                font-size: 1.05rem;
-            }
-
-            .footer-message {
-                font-size: 0.88rem;
-                padding: 16px 16px;
-                line-height: 1.8;
-            }
-        }
-
-        /* موبایل کوچک */
-        @media (max-width: 400px) {
-            body {
-                padding: 10px;
-            }
-
-            .card {
-                padding: 26px 14px 26px;
-                border-radius: 22px;
-            }
-
-            .badge-icon {
-                font-size: 38px;
-            }
-
-            h1 {
-                font-size: 1.45rem;
-                letter-spacing: 1px;
-            }
-
-            .subhead {
-                font-size: 0.8rem;
-                letter-spacing: 1px;
-                padding: 0 12px;
-            }
-
-            .subhead::before,
-            .subhead::after {
-                width: 12px;
-            }
-
-            .song-card {
-                padding: 16px 12px;
-                gap: 14px;
-            }
-
-            .song-icon {
-                font-size: 28px;
-            }
-
-            .song-title {
-                font-size: 0.95rem;
-            }
-
-            .song-desc {
-                font-size: 0.75rem;
-            }
-
-            .download-btn {
-                font-size: 0.8rem;
-                padding: 8px 18px;
-            }
-
-            .url-hint {
-                font-size: 0.68rem;
-                padding: 3px 10px;
-            }
-
-            .footer-message {
-                font-size: 0.8rem;
-                padding: 14px 12px;
-                line-height: 1.7;
-            }
-
-            .footer-message .star {
-                margin: 0 3px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>یک هدیه برای تو</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffd6e6;--paper:#fff7fa;--ink:#5b1a45;--rose:#e8457f;--lilac:#c9b1f5;--butter:#ffe9a8;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);min-height:100vh;padding:36px 16px;
+  background:var(--bg) radial-gradient(#fff 3px,transparent 4px) 0 0/34px 34px}
+main{max-width:430px;margin:auto;text-align:center}
+.bow{width:110px;fill:var(--rose);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+h1{font:400 clamp(2.2rem,10vw,3rem)/1.4 Lalezar,Vazirmatn,Tahoma,sans-serif}
+header p{line-height:2;margin-bottom:28px}
+.tape{background:var(--c);border:3px solid var(--ink);border-radius:18px;padding:14px;margin-bottom:28px;box-shadow:6px 7px 0 var(--ink)}
+.label{background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:10px}
+h2{font:400 1.5rem Lalezar,Vazirmatn,Tahoma,sans-serif}
+.window{direction:ltr;display:flex;justify-content:space-between;align-items:center;margin:8px auto 0;width:200px;padding:6px 14px;background:var(--ink);border-radius:40px}
+.reel{width:42px;height:42px;fill:var(--paper)}
+.playing .reel{animation:spin 2.5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.seek{direction:ltr;display:flex;align-items:center;gap:10px;margin:14px 0;font-size:.8rem}
+input[type=range]{flex:1;accent-color:var(--ink);min-width:0}
+.actions{display:flex;gap:10px}
+button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font:600 .95rem Vazirmatn,Tahoma,sans-serif;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:30px;padding:10px;cursor:pointer}
+button.play{background:var(--ink);color:var(--paper)}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button svg{width:18px;height:18px;fill:currentColor}
+.msg{font-size:.85rem;min-height:1.6em;margin-top:8px}
+footer{line-height:2}
+footer svg{width:28px;fill:var(--rose)}
+@media(prefers-reduced-motion:reduce){.playing .reel{animation:none}}
+</style>
 </head>
 <body>
-    <div class="card">
-        <div class="badge-icon">🎁</div>
-        <h1>یک هدیه</h1>
-        <div class="subhead">دو قطعه‌ی صوتی برای تو</div>
+<main>
+  <header>
+    <svg class="bow" viewBox="0 0 120 80" aria-hidden="true">
+      <path d="M52 42 30 76l14-3 6 7 14-34zM68 42l22 34-14-3-6 7-14-34z"/>
+      <path d="M56 34C40 8 8 2 8 30s32 30 48 10zM64 34C80 8 112 2 112 30S80 60 64 40z"/>
+      <rect x="50" y="27" width="20" height="21" rx="8"/>
+    </svg>
+    <h1>یک هدیه برای تو</h1>
+    <p>دو تا آهنگ برایت کنار گذاشته‌ام.<br>هر وقت دلت خواست گوش بده.</p>
+  </header>
+  <div id="tapes"></div>
+  <footer>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-9-5.5-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.500-9 12-9 12z"/></svg>
+    <p>با عشق، فقط برای تو</p>
+      <h5>طراحی <a href="https://webramin.github.io">webramin</a></h5>
+  </footer>
+</main>
 
-        <div class="songs-container">
-            <!-- آهنگ اول -->
-            <div class="song-card">
-                <div class="song-info">
-                    <span class="song-icon">🎧</span>
-                    <div class="song-details">
-                        <div class="song-title">قطعه‌ی اول</div>
-                        <div class="song-desc">آهنگ شماره یک</div>
-                    </div>
-                </div>
-                <div class="audio-wrapper">
-                    <!-- آدرس فایل mp3 را در src قرار دهید -->
-                    <audio controls preload="none" src="https://github.com/webramin/webramin.github.io/raw/refs/heads/min/11.mp3">
-                        مرورگر شما از پخش صدا پشتیبانی نمی‌کند.
-                    </audio>
-                    <!-- آدرس مستقیم دانلود را در href قرار دهید -->
-                    <a href="https://github.com/webramin/webramin.github.io/raw/refs/heads/min/11.mp3" class="download-btn" download>
-                        ⬇ دریافت
-                    </a>
-                    <span class="url-hint">آدرس mp3 را در src بگذارید</span>
-                </div>
-            </div>
+<script>
+const songs = [
+  { title: "1 آهنگ جدید", url: "https://github.com/webramin/webramin.github.io/raw/refs/heads/min/13.mp3", color: "var(--lilac)" },
+  { title: "2 آهنگ جدید", url: "https://github.com/webramin/webramin.github.io/raw/refs/heads/min/14.mp3", color: "var(--lilac)" },
+  { title: " فاطمه،ماهر آهنگ دیروز", url: "https://github.com/webramin/webramin.github.io/raw/refs/heads/min/11.mp3", color: "var(--lilac)" },
+  { title: "فاطمه،ماهر آهنگ دیروز", url: "https://github.com/webramin/webramin.github.io/raw/refs/heads/min/12.mp3", color: "var(--lilac)" }
+];
+// =====================================================
 
-            <!-- آهنگ دوم -->
-            <div class="song-card">
-                <div class="song-info">
-                    <span class="song-icon">🎵</span>
-                    <div class="song-details">
-                        <div class="song-title">قطعه‌ی دوم</div>
-                        <div class="song-desc">آهنگ شماره دو</div>
-                    </div>
-                </div>
-                <div class="audio-wrapper">
-                    <!-- آدرس فایل mp3 را در src قرار دهید -->
-                    <audio controls preload="none" src="https://github.com/webramin/webramin.github.io/raw/refs/heads/min/12.mp3">
-                        مرورگر شما از پخش صدا پشتیبانی نمی‌کند.
-                    </audio>
-                    <!-- آدرس مستقیم دانلود را در href قرار دهید -->
-                    <a href="https://github.com/webramin/webramin.github.io/raw/refs/heads/min/12.mp3" class="download-btn" download>
-                        ⬇ دریافت
-                    </a>
-                    <span class="url-hint">آدرس mp3 را در src بگذارید</span>
-                </div>
-            </div>
-        </div>
+const ICON = {
+  play: '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
+  down: '<svg viewBox="0 0 24 24"><path d="M10 3h4v8h4l-6 7-6-7h4zM5 19h14v2H5z"/></svg>'
+};
+const REEL = '<svg class="reel" viewBox="0 0 40 40"><path fill-rule="evenodd" d="M20 2a18 18 0 1 0 .1 0zM20 14a6 6 0 1 1-.1 0zM18 4h4v8h-4zM18 28h4v8h-4zM4 18h8v4H4zM28 18h8v4h-8z"/></svg>';
+const fmt = s => isFinite(s) ? Math.floor(s/60) + ":" + String(Math.floor(s%60)).padStart(2,"0") : "0:00";
+const players = [];
 
-        <div class="footer-message">
-            <span class="star">✦</span> امیدوارم از شنیدنشان لذت ببری <span class="star">✦</span><br>
-            این دو قطعه فقط برای تو انتخاب شده‌اند
-        </div>
+songs.forEach(song => {
+  const el = document.createElement("section");
+  el.className = "tape";
+  el.style.setProperty("--c", song.color);
+  el.innerHTML = `
+    <div class="label"><h2></h2><div class="window">${REEL}${REEL}</div></div>
+    <div class="seek"><span>0:00</span><input type="range" value="0" min="0" max="100" step="0.1" aria-label="جابه‌جایی در آهنگ"><span>0:00</span></div>
+    <div class="actions">
+      <button class="play">${ICON.play}<span>پخش</span></button>
+      <button class="save">${ICON.down}<span>دانلود آهنگ</span></button>
     </div>
+    <p class="msg" role="status"></p>`;
+  el.querySelector("h2").textContent = song.title;
+  document.getElementById("tapes").appendChild(el);
 
-    <script>
-        (function() {
-            const audios = document.querySelectorAll('audio');
-            audios.forEach((audio, index) => {
-                audio.addEventListener('play', function() {
-                    if (!this.src || this.src === window.location.href || this.src === '') {
-                        alert('لطفاً ابتدا آدرس فایل MP3 را در بخش src قرار دهید (قطعه‌ی ' + (index + 1) + ')');
-                        this.pause();
-                    }
-                });
-                const wrapper = audio.closest('.audio-wrapper');
-                const downloadLink = wrapper ? wrapper.querySelector('.download-btn') : null;
-                if (downloadLink) {
-                    downloadLink.addEventListener('click', function(e) {
-                        if (this.getAttribute('href') === '#' || !this.getAttribute('href')) {
-                            e.preventDefault();
-                            alert('لطفاً آدرس مستقیم فایل MP3 را در ویژگی href دکمه دریافت قرار دهید.');
-                        }
-                    });
-                }
-            });
-        })();
-    </script>
+  const audio = new Audio();
+  audio.preload = "metadata";
+  if (song.url) audio.src = song.url;
+  players.push(audio);
+
+  const play = el.querySelector(".play"), save = el.querySelector(".save");
+  const bar = el.querySelector("input"), msg = el.querySelector(".msg");
+  const [now, total] = el.querySelectorAll(".seek span");
+  const say = t => msg.textContent = t;
+  const state = on => {
+    el.classList.toggle("playing", on);
+    play.innerHTML = on ? ICON.pause + "<span>توقف</span>" : ICON.play + "<span>پخش</span>";
+  };
+
+  play.onclick = () => {
+    if (!song.url) return say("هنوز آدرس این آهنگ وارد نشده است.");
+    if (!audio.paused) return audio.pause();
+    players.forEach(p => p !== audio && p.pause());
+    say("");
+    audio.play().catch(() => say("اینترنت را بررسی کن."));
+  };
+  audio.onplay = () => state(true);
+  audio.onpause = () => state(false);
+  audio.onloadedmetadata = () => total.textContent = fmt(audio.duration);
+  audio.ontimeupdate = () => {
+    now.textContent = fmt(audio.currentTime);
+    if (audio.duration) bar.value = audio.currentTime / audio.duration * 100;
+  };
+  bar.oninput = () => { if (audio.duration) audio.currentTime = bar.value / 100 * audio.duration; };
+
+  save.onclick = async () => {
+    if (!song.url) return say("هنوز آدرس این آهنگ وارد نشده است.");
+    say("در حال دانلود...");
+    const a = document.createElement("a");
+    try {
+      const res = await fetch(song.url);
+      if (!res.ok) throw new Error();
+      a.href = URL.createObjectURL(await res.blob());
+      a.download = song.title + ".mp3";
+      say("دانلود شروع شد.");
+    } catch {
+      // اگر سرور اجازه ندهد، فایل در برگه‌ی جدید باز می‌شود
+      a.href = song.url;
+      a.target = "_blank";
+      a.download = song.title + ".mp3";
+      say("اگر دانلود نشد، از منوی پخش‌کننده ذخیره‌اش کن.");
+    }
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
+});
+</script>
+
 </body>
 </html>
